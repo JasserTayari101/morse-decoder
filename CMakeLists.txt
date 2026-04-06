@@ -10,7 +10,6 @@ add_executable(morse_decoder
 	src/main.cpp
 	src/audio.cpp
 	src/signal.cpp
-	src/edge.cpp
 	src/timing.cpp
 	src/decoder.cpp
 )
