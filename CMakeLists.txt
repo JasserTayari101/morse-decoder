@@ -11,6 +11,8 @@ add_executable(morse_decoder
 	src/audio.cpp
 	src/signal.cpp
 	src/edge.cpp
+	src/timing.cpp
+	src/decoder.cpp
 )
 
 target_include_directories(morse_decoder PRIVATE

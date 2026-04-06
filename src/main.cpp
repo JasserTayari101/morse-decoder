@@ -4,11 +4,28 @@
 #include "audio.h"
 #include "signal.h"
 #include "edge.h"
+#include "timing.h"
+#include "decoder.h"
+#include <string>
+
+
+std::string eventToString(Event e) {
+    switch(e) {
+        case Event::DOT:        return "DOT";
+        case Event::DASH:       return "DASH";
+        case Event::LETTER_GAP: return "LETTER_GAP";
+        case Event::WORD_GAP:   return "WORD_GAP";
+        default:                return "NONE";
+    }
+}
 
 int main() {
     AudioCapture audio;
     SignalProcessor signalP;
     EdgeDetector ed;
+    TimingClassifier tC;
+    Decoder decoder;
+    
 
     if (!audio.start()) {
         std::cerr << "Failed to start audio capture\n";
@@ -31,9 +48,15 @@ int main() {
         if(ed.fallingEdge())
             std::cout<<"Falling!\n";
         
-            std::cout<<"\n\n";
-
-
+            
+        tC.update(toneOn);
+        Event event = tC.getEvent();
+        
+        if(event != Event::NONE)
+            std::cout << "Event= " << eventToString(event) << "\n";
+        decoder.receive(event);
+        
+        std::cout<<"\n\n";
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
