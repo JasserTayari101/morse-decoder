@@ -32,6 +32,10 @@ void TimingClassifier::update(bool toneOn) {
                 lastEvent = Event::DOT;
             onCount = 0;
         }
+
+        if (offCount == dashThreshold * 2) {    //check word gap during silence
+            lastEvent = Event::WORD_GAP;
+        }
     }
 
     previous = toneOn;

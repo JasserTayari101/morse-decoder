@@ -10,7 +10,7 @@ enum class Event {
 
 class TimingClassifier {
 public:
-    TimingClassifier(int dotThreshold = 2, int dashThreshold = 6);
+    TimingClassifier(int dotThreshold = 4, int dashThreshold = 12);
     void update(bool toneOn);
     Event getEvent();
 
