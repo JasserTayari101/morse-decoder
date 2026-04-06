@@ -12,6 +12,7 @@ add_executable(morse_decoder
 	src/signal.cpp
 	src/timing.cpp
 	src/decoder.cpp
+	src/fft.cpp
 )
 
 target_include_directories(morse_decoder PRIVATE
@@ -21,4 +22,5 @@ target_include_directories(morse_decoder PRIVATE
 
 target_link_libraries(morse_decoder PRIVATE
 	${PORTAUDIO_LIBRARIES}
+	fftw3
 )

@@ -2,6 +2,7 @@
 #include <portaudio.h>
 #include <vector>
 #include <atomic>
+#include <mutex>
 
 class AudioCapture {
 public:
@@ -11,6 +12,8 @@ public:
 	bool start();
 	void stop();
 	float getRMS();
+
+	std::vector<float> getSamples();
 
 private:
 	static int audioCallback(
@@ -26,7 +29,10 @@ private:
 	int sampleRate;
 	int framesPerBuffer;
 
-	std::vector<float> buffer;
 	std::atomic<float> currentRMS;
-	                                                                               
+	
+	std::vector<float> samplesBuffer;
+	std::mutex sampleMutex;
+	
+	
 };

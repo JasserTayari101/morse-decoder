@@ -6,7 +6,8 @@ AudioCapture::AudioCapture(int sampleRate, int framesPerBuffer)
 	: stream(nullptr),
 	  sampleRate(sampleRate),
 	  framesPerBuffer(framesPerBuffer),
-	  currentRMS(0.0f)
+	  currentRMS(0.0f),
+	  samplesBuffer(framesPerBuffer,0.0f)
 	  {}
 
 AudioCapture::~AudioCapture() {
@@ -68,10 +69,14 @@ int AudioCapture::audioCallback(
 	AudioCapture* self = static_cast<AudioCapture*>(userData);
     const float* samples = static_cast<const float*>(input);
 
-    float sum = 0.0f;
+	std::lock_guard<std::mutex> lock(self->sampleMutex); //automatic (un)lock from main thread to write to buffer
+	std::copy(samples, samples+frameCount, self->samplesBuffer.begin()); //copy to buffer
+  
+	float sum = 0.0f;
     for (unsigned long i = 0; i < frameCount; i++) {
         sum += samples[i] * samples[i];
     }
+
     float rms = std::sqrt(sum / frameCount);
     self->currentRMS.store(rms);
 
@@ -79,3 +84,9 @@ int AudioCapture::audioCallback(
 	
 }
 
+
+std::vector<float> AudioCapture::getSamples(){
+    std::lock_guard<std::mutex> lock(sampleMutex);
+
+	return samplesBuffer;
+}

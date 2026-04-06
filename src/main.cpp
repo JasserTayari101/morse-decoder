@@ -5,12 +5,13 @@
 #include "signal.h"
 #include "timing.h"
 #include "decoder.h"
+#include "fft.h"
 
 int main() {
     AudioCapture audio;
-    SignalProcessor signalP;
     TimingClassifier tC;
     Decoder decoder;
+    FFTProcessor fft;
 
     if (!audio.start()) {
         std::cerr << "Failed to start audio capture\n";
@@ -19,10 +20,10 @@ int main() {
     
  
 while (true) {
-    float rms = audio.getRMS();
-    signalP.receive(rms);
-    bool toneOn = signalP.isToneOn();
-    //std::cout << "RMS: " << rms << " toneOn: " << toneOn << "\n";
+    auto samples = audio.getSamples();
+    fft.process(samples);
+    bool toneOn = fft.isTonePresent();
+    
     tC.update(toneOn);
     Event event = tC.getEvent();
     decoder.receive(event);
