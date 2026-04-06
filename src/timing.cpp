@@ -18,7 +18,7 @@ void TimingClassifier::update(bool toneOn) {
             // rising edge — classify the silence that just ended
             if (offCount >= dashThreshold * 2)
                 lastEvent = Event::WORD_GAP;
-            else if (offCount >= dotThreshold)
+            else if (offCount >= dashThreshold)
                 lastEvent = Event::LETTER_GAP;
             offCount = 0;
         }
@@ -28,7 +28,7 @@ void TimingClassifier::update(bool toneOn) {
             // falling edge — classify the tone that just ended
             if (onCount >= dashThreshold)
                 lastEvent = Event::DASH;
-            else
+            else if(onCount >= 1) //to not be as sensitive as 1 frame dots aka phantom dots
                 lastEvent = Event::DOT;
             onCount = 0;
         }

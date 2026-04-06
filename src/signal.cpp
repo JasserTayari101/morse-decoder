@@ -12,7 +12,7 @@ SignalProcessor::~SignalProcessor() {}
 
 void SignalProcessor::receive(float rms) {
     current_rms = rms;
-    if (!isToneOn()) {
+    if (!isToneOn()) { //only adapt ema when tone is off, so noise doesnt get confused to background noise
         ema = alpha * rms + (1 - alpha) * ema;
     }
 }

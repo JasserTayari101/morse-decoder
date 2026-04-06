@@ -4,7 +4,7 @@
 
 class SignalProcessor {
 public:
-    SignalProcessor(float alpha=0.1f, float sensitivity=2);
+    SignalProcessor(float alpha=0.1f, float sensitivity=4);
     ~SignalProcessor();
 
     void receive(float rms);
